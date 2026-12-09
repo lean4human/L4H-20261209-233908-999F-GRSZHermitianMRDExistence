@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-233908-999F-GRSZHermitianMRDExistence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is it true that for every prime power $q$ and all even integers $n,d$ with $4\\le d\\le n-2$, there is an $\\mathbb{F}_q$-linear subspace $C\\subseteq \\mathbb{F}_{q^2}^{n\\times n}$ of Hermitian matrices such that\n$$\n\\dim_{\\mathbb{F}_q} C=n(n-d+1)\n\\qquad\\text{and}\\qquad\n\\operatorname{rank}_{\\mathbb{F}_{q^2}}(M)\\ge d\\quad\\text{for every }M\\in C\\setminus\\{0\\}?\n$$\nThe dimension in this question is the upper bound of Theorem 6.17.",
+          "title": "Existence of Hermitian maximum rank distance codes for even sizes and distances",
+          "value": "The question asks whether the Hermitian dimension bound is sharp for every prime power and every size and distance in the remaining even-parameter range."
+        },
+        "zh": {
+          "statement": "对任意素数幂 $q$，以及满足 $4\\le d\\le n-2$ 的任意两个偶整数 $n,d$，是否总存在一个由 Hermitian 矩阵组成的 $\\mathbb{F}_q$-线性子空间 $C\\subseteq\\mathbb{F}_{q^2}^{n\\times n}$，使得\n$$\n\\dim_{\\mathbb{F}_q} C=n(n-d+1),\n\\qquad\n\\text{对每个 }M\\in C\\setminus\\{0\\}\\text{，都有 }\\operatorname{rank}_{\\mathbb{F}_{q^2}}(M)\\ge d?\n$$\n此处要求的维数等于定理 6.17 给出的上界。",
+          "title": "偶数尺寸和偶数距离下 Hermitian 最大秩距离码的存在性",
+          "value": "此题问在所列的偶数尺寸与偶数距离范围内，对每个素数幂，Hermitian 码的维数上界能否达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anina Gruica",
+          "Alberto Ravagnani",
+          "John Sheekey",
+          "Ferdinando Zullo"
+        ],
+        "locator": "§6.4, p. 31, the paragraph immediately after Theorem 6.17, especially the sentence beginning “Note that the existence of Hermitian MRD codes”.",
+        "path": "README.md",
+        "prior_credit": "The preprint credits K.-U. Schmidt [39, Theorem 1] with the Hermitian dimension bound and refers to Schmidt [39] and R. Trombetti and F. Zullo [46] for existence results. The four preprint authors record the exceptional range in §6.4.",
+        "revision": "b86602c9adc103cc3e597a2ee52f53c2432a5350",
+        "sha256": "e29accdb62d999e599b54b6f88a95d2935df6819f5ec003922520124e69c0e7d"
+      },
+      "state": "preparing",
+      "target_digest": "1d1ab0d3b7dff98cd5ecb270d0e2e0fb8a997f693d0b4b079201ebb716102606"
+    }
+  }
 }
