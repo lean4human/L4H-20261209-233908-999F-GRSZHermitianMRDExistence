@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the quadratic extension $\\mathbb{F}_{q^2}/\\mathbb{F}_q$.",
+      "id": "finite-field-extension",
+      "lean_fragment": "∀ (q n d : ℕ) (K L : Type) [Field K] [Field L] [Fintype K] [Fintype L] [Algebra K L],\n    Fintype.card K = q → Fintype.card L = q ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every prime power $q$ and all even integers $n,d$ with $4\\le d\\le n-2$",
+      "id": "size-and-distance-range",
+      "lean_fragment": "Even n → Even d → 4 ≤ d → d + 2 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is an $\\mathbb{F}_q$-linear subspace $C\\subseteq \\mathbb{F}_{q^2}^{n\\times n}$ of Hermitian matrices",
+      "id": "linear-code-existence",
+      "lean_fragment": "∃ C : Submodule K (Matrix (Fin n) (Fin n) L),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matrix $M$ is Hermitian if $M_{ij}=(M_{ji})^q$ for every pair of indices $i,j$.",
+      "id": "hermitian-symmetry",
+      "lean_fragment": "(∀ M ∈ C, ∀ i j : Fin n, M i j = (M j i) ^ q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\dim_{\\mathbb{F}_q} C=n(n-d+1)",
+      "id": "dimension-attains-bound",
+      "lean_fragment": "Module.finrank K C = n * (n - d + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{rank}_{\\mathbb{F}_{q^2}}(M)\\ge d\\quad\\text{for every }M\\in C\\setminus\\{0\\}",
+      "id": "rank-floor",
+      "lean_fragment": "(∀ M ∈ C, M ≠ 0 → d ≤ Matrix.rank M)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b86602c9adc103cc3e597a2ee52f53c2432a5350",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the existence question over each quadratic extension of finite fields. It expresses attainment as an exact base-field dimension and requires that every nonzero code matrix have extension-field rank at least the specified distance.",
+      "credit": "Gruica, Ravagnani, Sheekey and Zullo record the exception after Theorem 6.17 of arXiv:2201.07193v1 and reiterate the existence gap in Remark 6.21. Theorem 6.17 credits K.-U. Schmidt [39, Theorem 1] for the dimension bound. The surrounding paragraph cites Schmidt [39] and R. Trombetti and F. Zullo [46] for known existence results.",
+      "motivation": "Section 6.4 isolates the even sizes and even distances for which attainment of the Hermitian rank-metric bound was unresolved in the cited preprint. The question asks whether an optimal code exists for every field size and pair of parameters in that range.",
+      "statement": "Is it true that for every prime power $q$ and all even integers $n,d$ with $4\\le d\\le n-2$, there is an $\\mathbb{F}_q$-linear subspace $C\\subseteq \\mathbb{F}_{q^2}^{n\\times n}$ of Hermitian matrices such that\n$$\n\\dim_{\\mathbb{F}_q} C=n(n-d+1)\n\\qquad\\text{and}\\qquad\n\\operatorname{rank}_{\\mathbb{F}_{q^2}}(M)\\ge d\\quad\\text{for every }M\\in C\\setminus\\{0\\}?\n$$\nThe dimension in this question is the upper bound of Theorem 6.17.",
+      "title": "Existence of Hermitian maximum rank distance codes for even sizes and distances"
+    },
+    "zh": {
+      "contribution": "冻结目标将该存在性问题写成有限域二次扩张上的矩阵子模命题，要求基域维数恰等于上界，并逐个约束非零码矩阵在扩域上的秩。",
+      "credit": "Gruica、Ravagnani、Sheekey 与 Zullo 在 arXiv:2201.07193v1 的定理 6.17 后记录例外范围，并在注 6.21 重述存在性缺口。定理 6.17 将维数上界归于 K.-U. Schmidt 的 [39, Theorem 1]。该定理后一段指向 Schmidt [39] 及 R. Trombetti、F. Zullo [46] 的已有存在性结果。",
+      "motivation": "论文第 6.4 节指出，Hermitian 秩度量码能否在尺寸和距离均为偶数的指定范围内达到维数上界，在所引版本中仍缺一般答案。此题问该范围内每组参数是否都有达界码。",
+      "statement": "对任意素数幂 $q$，以及满足 $4\\le d\\le n-2$ 的任意两个偶整数 $n,d$，是否总存在一个由 Hermitian 矩阵组成的 $\\mathbb{F}_q$-线性子空间 $C\\subseteq\\mathbb{F}_{q^2}^{n\\times n}$，使得\n$$\n\\dim_{\\mathbb{F}_q} C=n(n-d+1),\n\\qquad\n\\text{对每个 }M\\in C\\setminus\\{0\\}\\text{，都有 }\\operatorname{rank}_{\\mathbb{F}_{q^2}}(M)\\ge d?\n$$\n此处要求的维数等于定理 6.17 给出的上界。",
+      "title": "偶数尺寸和偶数距离下 Hermitian 最大秩距离码的存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-233908-999F-GRSZHermitianMRDExistence",
+  "review_scope": {
+    "boundary_cases": "The endpoints d = 4 and d = n − 2 are inclusive. They imply n ≥ 6 and a positive dimension, with natural and integer subtraction agreeing. Every characteristic is admitted, including characteristic two. The rank bound applies to nonzero matrices.",
+    "correspondence": {
+      "conclusion": "For each admissible parameter tuple there exists a code of base-field dimension exactly n(n−d+1), every matrix in it is Hermitian, and each nonzero matrix has extension-field rank at least d.",
+      "correspondence": "The English and Chinese publication texts ask the positive universal existence question. The three requirements on the same submodule match the frozen Lean conjuncts. Theorem 6.17 forces the minimum rank distance of any such code to equal d.",
+      "definitions": "The code is a subspace over the q-element base field of square matrices over its q-squared-element quadratic extension. Hermitian symmetry applies the q-power conjugation to exchanged indices, and rank is computed over the extension.",
+      "hypotheses": "For each prime power q and all even integers n and d in the closed range 4 ≤ d ≤ n − 2, Lean quantifies finite fields with an algebra structure and uses the cardinality equalities, both Even predicates, and the equivalent bound d + 2 ≤ n.",
+      "reviewer": "site-review-XuEBXUjwixapH3mKDPNMtl01dnOeZ0hKmnv6D8E6Rss",
+      "scope": "Notation 1.1, Definitions 1.2 and 6.16, Theorem 6.17 and its following paragraph give the full domain, definitions and bound for this existence question. Remark 6.21 concerns the same gap. Theorem 6.20 gives an asymptotic density bound.",
+      "source_statement": "The paragraph after Theorem 6.17 on page 31 of arXiv:2201.07193v1 identifies simultaneous evenness and 4 ≤ d ≤ n − 2 as the exception to known general existence. Remark 6.21 on page 32 reiterates the gap."
+    },
+    "dependencies": "The file imports Mathlib for the finite-field algebra, matrices, submodules, dimension and rank. The paper definitions and Schmidt bound explain the interpretation and why reaching the dimension bound forces distance d. The target contains the existence obligation itself.",
+    "domains": "K and L are finite fields of cardinalities q and q², with K acting through its field embedding into L. The cardinalities give a degree-two extension. Fin n indexes the n rows and the n columns over L, and Submodule K supplies the base-field linear structure.",
+    "nonvacuity": "The assumptions have instances, for example q = 2, n = 6, d = 4 and the extension of the two-element field to the four-element field. The prescribed dimension in that case is 18, so the zero submodule cannot witness the claim.",
+    "preparer": "site-publication-b86602c9adc103cc3e597a2ee52f53c2432a5350",
+    "reviewer": "site-review-XuEBXUjwixapH3mKDPNMtl01dnOeZ0hKmnv6D8E6Rss",
+    "source_sha256": "e29accdb62d999e599b54b6f88a95d2935df6819f5ec003922520124e69c0e7d",
+    "target_digest": "1d1ab0d3b7dff98cd5ecb270d0e2e0fb8a997f693d0b4b079201ebb716102606"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anina Gruica",
+      "Alberto Ravagnani",
+      "John Sheekey",
+      "Ferdinando Zullo"
+    ],
+    "locator": "§6.4, p. 31, the paragraph immediately after Theorem 6.17, especially the sentence beginning “Note that the existence of Hermitian MRD codes”.",
+    "path": "README.md",
+    "prior_credit": "The preprint credits K.-U. Schmidt [39, Theorem 1] with the Hermitian dimension bound and refers to Schmidt [39] and R. Trombetti and F. Zullo [46] for existence results. The four preprint authors record the exceptional range in §6.4.",
+    "revision": "b86602c9adc103cc3e597a2ee52f53c2432a5350",
+    "sha256": "e29accdb62d999e599b54b6f88a95d2935df6819f5ec003922520124e69c0e7d"
+  },
+  "source_digest": "e29accdb62d999e599b54b6f88a95d2935df6819f5ec003922520124e69c0e7d",
+  "sources": {
+    "README.md": {
+      "sha256": "e29accdb62d999e599b54b6f88a95d2935df6819f5ec003922520124e69c0e7d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Attainment of the Hermitian rank-metric bound in the range singled out\nafter Theorem 6.17 of arXiv:2201.07193v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (q n d : ℕ) (K L : Type) [Field K] [Field L] [Fintype K] [Fintype L] [Algebra K L],\n    Fintype.card K = q → Fintype.card L = q ^ 2 →\n    Even n → Even d → 4 ≤ d → d + 2 ≤ n →\n    ∃ C : Submodule K (Matrix (Fin n) (Fin n) L),\n      Module.finrank K C = n * (n - d + 1) ∧\n      (∀ M ∈ C, ∀ i j : Fin n, M i j = (M j i) ^ q) ∧\n      (∀ M ∈ C, M ≠ 0 → d ≤ Matrix.rank M)\n",
+    "state": "preparing",
+    "target_digest": "1d1ab0d3b7dff98cd5ecb270d0e2e0fb8a997f693d0b4b079201ebb716102606"
+  },
+  "target_id": "proposition"
+}

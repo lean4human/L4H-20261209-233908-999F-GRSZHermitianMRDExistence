@@ -24,6 +24,30 @@
           "value": "此题问在所列的偶数尺寸与偶数距离范围内，对每个素数幂，Hermitian 码的维数上界能否达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoints d = 4 and d = n − 2 are inclusive. They imply n ≥ 6 and a positive dimension, with natural and integer subtraction agreeing. Every characteristic is admitted, including characteristic two. The rank bound applies to nonzero matrices.",
+        "correspondence": {
+          "conclusion": "For each admissible parameter tuple there exists a code of base-field dimension exactly n(n−d+1), every matrix in it is Hermitian, and each nonzero matrix has extension-field rank at least d.",
+          "correspondence": "The English and Chinese publication texts ask the positive universal existence question. The three requirements on the same submodule match the frozen Lean conjuncts. Theorem 6.17 forces the minimum rank distance of any such code to equal d.",
+          "definitions": "The code is a subspace over the q-element base field of square matrices over its q-squared-element quadratic extension. Hermitian symmetry applies the q-power conjugation to exchanged indices, and rank is computed over the extension.",
+          "hypotheses": "For each prime power q and all even integers n and d in the closed range 4 ≤ d ≤ n − 2, Lean quantifies finite fields with an algebra structure and uses the cardinality equalities, both Even predicates, and the equivalent bound d + 2 ≤ n.",
+          "reviewer": "site-review-XuEBXUjwixapH3mKDPNMtl01dnOeZ0hKmnv6D8E6Rss",
+          "scope": "Notation 1.1, Definitions 1.2 and 6.16, Theorem 6.17 and its following paragraph give the full domain, definitions and bound for this existence question. Remark 6.21 concerns the same gap. Theorem 6.20 gives an asymptotic density bound.",
+          "source_statement": "The paragraph after Theorem 6.17 on page 31 of arXiv:2201.07193v1 identifies simultaneous evenness and 4 ≤ d ≤ n − 2 as the exception to known general existence. Remark 6.21 on page 32 reiterates the gap."
+        },
+        "dependencies": "The file imports Mathlib for the finite-field algebra, matrices, submodules, dimension and rank. The paper definitions and Schmidt bound explain the interpretation and why reaching the dimension bound forces distance d. The target contains the existence obligation itself.",
+        "domains": "K and L are finite fields of cardinalities q and q², with K acting through its field embedding into L. The cardinalities give a degree-two extension. Fin n indexes the n rows and the n columns over L, and Submodule K supplies the base-field linear structure.",
+        "evidence": {
+          "audit_sha256": "82fcafe5e35c6e814c81375297a2fc24fbe07f1652875f85cc28f3bc40d4e6d7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "725376ed084562aa240b0a6cd8cf19894f03c8c26ba563fa0166008bb471de8a"
+        },
+        "nonvacuity": "The assumptions have instances, for example q = 2, n = 6, d = 4 and the extension of the two-element field to the four-element field. The prescribed dimension in that case is 18, so the zero submodule cannot witness the claim.",
+        "preparer": "site-publication-b86602c9adc103cc3e597a2ee52f53c2432a5350",
+        "reviewer": "site-review-XuEBXUjwixapH3mKDPNMtl01dnOeZ0hKmnv6D8E6Rss",
+        "source_sha256": "e29accdb62d999e599b54b6f88a95d2935df6819f5ec003922520124e69c0e7d",
+        "target_digest": "1d1ab0d3b7dff98cd5ecb270d0e2e0fb8a997f693d0b4b079201ebb716102606"
+      },
       "source": {
         "authors": [
           "Anina Gruica",
@@ -37,7 +61,7 @@
         "revision": "b86602c9adc103cc3e597a2ee52f53c2432a5350",
         "sha256": "e29accdb62d999e599b54b6f88a95d2935df6819f5ec003922520124e69c0e7d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d1ab0d3b7dff98cd5ecb270d0e2e0fb8a997f693d0b4b079201ebb716102606"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The field hypotheses start at q = 2 and include all even and odd prime powers. Cardinalities zero and one are excluded by the existence of a finite field of that size.",
+      "clause": "finite-field-extension",
+      "conclusion": "The existential code is allowed to depend on q, n, d and the chosen models of the quadratic extension. The finite-field models transport the same code problem under extension isomorphism.",
+      "definitions": "A finite field has prime-power cardinality. The algebra map is an embedding and hence the field of order q² has degree two over the embedded field of order q.",
+      "dependencies": "The target uses Mathlib field, fintype and algebra structures. The cardinality formula for finite vector spaces relates the given sizes to the extension degree.",
+      "hypotheses": "The assumptions Field, Fintype and Algebra combine with the two cardinality equalities to encode the quadratic finite-field extension in the manuscript.",
+      "nonvacuity": "Every prime power q admits a finite field of that order and a quadratic extension. The two-element field embedded in the four-element field is one instance.",
+      "quantifiers": "For every natural q and every pair of finite field models equipped with an algebra map, the implication is triggered by the two prescribed cardinalities.",
+      "scope_and_credit": "Prime-power q is specified in Notation 1.1 and the quadratic extension is specified at the start of §6.4 by the four authors of the cited preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoints d = 4 and d = n − 2 are admitted when n is even and at least six. The smallest parameter pair is n = 6, d = 4.",
+      "clause": "size-and-distance-range",
+      "conclusion": "A code with the prescribed properties is required for every admissible pair, with the existential code chosen after the field, size and distance.",
+      "definitions": "Even n and Even d express evenness of the natural parameters for square size and rank distance. Their source integer ranges consist of nonnegative values.",
+      "dependencies": "The parameter translation uses elementary arithmetic of natural numbers and the Mathlib Even predicate. The conditions imply d ≤ n for the dimension expression.",
+      "hypotheses": "Both evenness hypotheses and both inequalities are required together. For natural numbers, d + 2 ≤ n is equivalent here to the source condition d ≤ n − 2.",
+      "nonvacuity": "The pair n = 6, d = 4 satisfies all four parameter hypotheses and can be combined with the two-element base field and its quadratic extension.",
+      "quantifiers": "The outer universal binder applies to both matrix size n and target distance d before the target asks for a code. The field size is universally quantified as well.",
+      "scope_and_credit": "The exceptional range is recorded by Gruica, Ravagnani, Sheekey and Zullo after Theorem 6.17 and is the outstanding existence range recalled in Remark 6.21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two copies of Fin n specify equal row and column counts, including the smallest admissible n of six. The positive dimension forces the code to be nonzero.",
+      "clause": "linear-code-existence",
+      "conclusion": "The goal requires the existence of a base-field linear code in this ambient space with the three displayed properties applied simultaneously.",
+      "definitions": "The space Matrix (Fin n) (Fin n) L consists of square matrices over the extension field. The submodule is linear over K under the scalar action induced by the algebra.",
+      "dependencies": "Mathlib supplies scalar restriction via Algebra K L and the matrix and submodule structures. Hermitian closure of the proposed code is expressed by the following pointwise condition.",
+      "hypotheses": "The size and distance constraints and cardinality equalities precede the existential binder. The subsequent symmetry conjunct constrains every member of the chosen submodule.",
+      "nonvacuity": "The ambient Hermitian matrix space has base-field dimension n² by §6.4. The requested dimension is positive and at most n², so the dimension request fits that ambient space.",
+      "quantifiers": "The existential binder chooses one submodule for the given admissible fields, n and d. The dimension, symmetry and nonzero-rank conditions bind to that same C.",
+      "scope_and_credit": "Definition 6.16 in the preprint fixes base-field linearity and extension-field entries. The following existence gap for bound-attaining Hermitian codes is the registered question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i = j the equality forces each diagonal entry into the fixed field of q-power conjugation. In characteristic two the same conjugate-transpose condition applies.",
+      "clause": "hermitian-symmetry",
+      "conclusion": "Every matrix of the submodule is fixed by conjugate transpose, so the submodule lies in the Hermitian matrix space from Definition 6.16.",
+      "definitions": "The right side evaluates the transposed entry at indices j, i and applies the q-power field conjugation. This is precisely the pointwise form of M = M*.",
+      "dependencies": "The pointwise identity uses natural exponentiation in the finite extension field and finite matrix indices. Frobenius over the field of q² elements identifies the stated conjugation.",
+      "hypotheses": "The conjugation is computed in L, whose cardinality is q², with q the cardinality of the embedded field K. The symmetry conjunct covers every matrix with M ∈ C.",
+      "nonvacuity": "The identity matrix satisfies the symmetry condition in each allowed field and size. The dimension and minimum-rank requirements still concern the chosen submodule as a whole.",
+      "quantifiers": "The symmetry holds for every member of C and all row and column indices independently. In particular the diagonal indices and the zero matrix are included.",
+      "scope_and_credit": "The conjugation and the Hermitian matrix and code definitions appear in Definition 6.16 of the four-author preprint, independently of the bound attributed to Schmidt.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d = n − 2 the dimension is 3n. At d = 4 it is n(n−3). Both values are positive for the admissible even n ≥ 6.",
+      "clause": "dimension-attains-bound",
+      "conclusion": "The equality requires actual attainment of the dimension n(n−d+1) from Theorem 6.17. Together with the rank condition it characterizes an MRD witness at d.",
+      "definitions": "Module.finrank K C is the natural dimension of the finite-dimensional base-field subspace C. The product on the right is the value of the Hermitian bound.",
+      "dependencies": "Matrix and submodule finite dimensionality justify finrank as vector-space dimension. The upper bound used for interpretation is Theorem 6.17 and does not carry any code existence assumption into Lean.",
+      "hypotheses": "With d + 2 ≤ n, natural subtraction n − d gives the intended integer difference. The rank and symmetry conjuncts make the cited bound applicable to any proposed witness.",
+      "nonvacuity": "The dimension requirement is at least 3n under the given bounds, so the zero subspace is excluded. At the first admissible pair it is exactly 18.",
+      "quantifiers": "The equality applies to the same existentially chosen C for every admissible field, n and d. The dimension is taken over the embedded base field K.",
+      "scope_and_credit": "Theorem 6.17 explicitly cites K.-U. Schmidt [39, Theorem 1] for the bound. The four preprint authors document the unresolved range for attainment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero matrix is excluded only from the rank requirement. At d = n − 2 there is still room for d + 1 ≤ n, so the strict decrease of the dimension bound applies at the upper endpoint.",
+      "clause": "rank-floor",
+      "conclusion": "The Lean inequality d ≤ Matrix.rank M has the same direction as rank(M) ≥ d. If the minimum rank were larger than d, Theorem 6.17 would give a strictly smaller dimension bound, contradicting the required equality.",
+      "definitions": "Matrix.rank M uses the entries in L and computes rank over that extension field. For a nonzero linear rank-metric code the minimum distance is the least such nonzero rank.",
+      "dependencies": "The target uses Mathlib Matrix.rank over the extension. Definition 1.2 and the Hermitian bound in Theorem 6.17 identify the minimum distance and explain why it must be exactly d.",
+      "hypotheses": "The rank restriction applies after C is fixed and M is assumed to be a nonzero member. The positive base-field dimension guarantees that there are nonzero members.",
+      "nonvacuity": "Since n(n−d+1) is positive, every proposed witness contains a nonzero matrix and its minimum rank is defined. The rank conjunct thus constrains any witness.",
+      "quantifiers": "The universal rank condition ranges over the matrices of the single chosen C, with nonzero membership as the restriction. It holds for each admissible parameter tuple.",
+      "scope_and_credit": "The minimum distance convention is Definition 1.2, and §6.4 applies that convention to Hermitian codes. Theorem 6.20 estimates a density and the adjacent Remark 6.21 records the remaining existence gap.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "725376ed084562aa240b0a6cd8cf19894f03c8c26ba563fa0166008bb471de8a",
+  "repository": "lean4human/L4H-20261209-233908-999F-GRSZHermitianMRDExistence",
+  "reviewer_operation": "site-review-XuEBXUjwixapH3mKDPNMtl01dnOeZ0hKmnv6D8E6Rss",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover the entire existence question recorded immediately after Theorem 6.17 on page 31 of arXiv:2201.07193v1, with the same gap recalled in Remark 6.21. Notation 1.1 and Definitions 1.2 and 6.16 supply the prime-power field size, the quadratic extension, the base-field linearity, the conjugate-transpose condition and the minimum rank distance. Both evenness requirements and the two inclusive bounds are explicit. The conclusion chooses one submodule having equality in Schmidt’s dimension bound and enforces the Hermitian and rank clauses on that same submodule. The upper bound at the actual minimum rank forces that distance to be d. The asymptotic bound in Theorem 6.20 and the fixed-field column limit in Problem A are distinct claims.",
+  "source_digest": "e29accdb62d999e599b54b6f88a95d2935df6819f5ec003922520124e69c0e7d",
+  "target_id": "proposition"
+}
